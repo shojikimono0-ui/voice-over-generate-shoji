@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generate Suara - Text to Speech</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>🔊 Generate Suara</h1>
+      <p class="subtitle">Ubah teks menjadi suara langsung di browser. Tanpa server, tanpa login.</p>
+    </header>
+
+    <section class="panel">
+      <label for="text-input" class="label">Teks</label>
+      <textarea
+        id="text-input"
+        class="textarea"
+        rows="6"
+        placeholder="Ketik atau tempel teks di sini, lalu tekan Putar..."
+      >Halo! Ini adalah contoh suara yang dihasilkan dari teks.</textarea>
+
+      <div class="grid">
+        <div class="field">
+          <label for="voice-select" class="label">Suara</label>
+          <select id="voice-select" class="select"></select>
+        </div>
+
+        <div class="field">
+          <label for="lang-filter" class="label">Filter bahasa</label>
+          <select id="lang-filter" class="select">
+            <option value="all">Semua bahasa</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="rate" class="label">
+            Kecepatan <span id="rate-val" class="muted">1.00</span>
+          </label>
+          <input id="rate" class="range" type="range" min="0.5" max="2" step="0.05" value="1" />
+        </div>
+
+        <div class="field">
+          <label for="pitch" class="label">
+            Pitch <span id="pitch-val" class="muted">1.00</span>
+          </label>
+          <input id="pitch" class="range" type="range" min="0" max="2" step="0.05" value="1" />
+        </div>
+
+        <div class="field">
+          <label for="volume" class="label">
+            Volume <span id="volume-val" class="muted">1.00</span>
+          </label>
+          <input id="volume" class="range" type="range" min="0" max="1" step="0.05" value="1" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="play" class="btn btn-primary" type="button">▶ Putar</button>
+        <button id="pause" class="btn" type="button">⏸ Jeda</button>
+        <button id="resume" class="btn" type="button">⏵ Lanjut</button>
+        <button id="stop" class="btn btn-danger" type="button">⏹ Stop</button>
+      </div>
+
+      <p id="status" class="status" aria-live="polite">Siap.</p>
+      <p id="warning" class="warning" hidden>
+        Browser Anda belum mendukung Web Speech API. Coba gunakan Chrome, Edge, atau Safari terbaru.
+      </p>
+    </section>
+
+    <footer class="app-footer">
+      <small>Dibuat dengan Web Speech API &middot; 100% jalan di browser</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
